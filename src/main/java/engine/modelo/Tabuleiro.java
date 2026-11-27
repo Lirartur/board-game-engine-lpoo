@@ -37,6 +37,12 @@ public class Tabuleiro {
                 && posicao.coluna() >= 0 && posicao.coluna() < colunas;
     }
 
+    /** devolve a peca da posicao ou null se a casa */
+
+    public Peca pecaTaShow(Posicao posicao) {
+        return estaDentro(posicao) ? grade[posicao.linha()][posicao.coluna()] : null;
+    }
+
     private void verificarDentro(Posicao posicao) throws PosicaoInvalida {
         if (!estaDentro(posicao)) {
             throw new PosicaoInvalida("Posicao fora do tabuleiro.");

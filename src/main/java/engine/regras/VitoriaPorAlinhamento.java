@@ -1,6 +1,5 @@
 package engine.regras;
 
-import engine.excecoes.Excecoes.PosicaoInvalida;
 import engine.modelo.Jogador;
 import engine.modelo.Peca;
 import engine.modelo.Posicao;
@@ -55,15 +54,7 @@ public class VitoriaPorAlinhamento implements CondicaoDeVitoria {
     }
 
     private String simboloEm(Tabuleiro tabuleiro, int linha, int coluna) {
-        Posicao posicao = new Posicao(linha, coluna);
-        if (!tabuleiro.estaDentro(posicao)) {
-            return null;
-        }
-        try {
-            Peca peca = tabuleiro.obterPeca(posicao);
-            return peca == null ? null : peca.getSimbolo();
-        } catch (PosicaoInvalida e) {
-            return null; // nunca acontece: a posicao ja foi verificada acima
-        }
+        Peca peca = tabuleiro.pecaTaShow(new Posicao(linha, coluna));
+        return peca == null ? null : peca.getSimbolo();
     }
 }

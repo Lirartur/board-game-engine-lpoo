@@ -29,9 +29,7 @@ public class InterfaceDeTerminal {
     }
 
     public void exibirBanner() {
-        System.out.println("================================");
-        System.out.println("          BOARD ENGINE");
-        System.out.println("================================");
+        System.out.println("ENGINE");
     }
 
     public Path escolherArquivo(Path pasta) throws ConfiguracaoInvalida {
@@ -71,11 +69,9 @@ public class InterfaceDeTerminal {
 
     public List<Jogador> criarJogadores(int quantidade, List<String> simbolosSugeridos) {
         List<Jogador> jogadores = new ArrayList<>();
-        List<String> usados = new ArrayList<>();
         for (int i = 0; i < quantidade; i++) {
             String sugestao = i < simbolosSugeridos.size() ? simbolosSugeridos.get(i) : null;
-            String simbolo = lerSimbolo(i + 1, sugestao, usados);
-            usados.add(simbolo);
+            String simbolo = lerSimbolo(i + 1, sugestao, jogadores);
             jogadores.add(new Jogador("Jogador " + (i + 1), simbolo));
         }
         return jogadores;
@@ -119,7 +115,7 @@ public class InterfaceDeTerminal {
         }
     }
 
-    private String lerSimbolo(int numeroDoJogador, String sugestao, List<String> usados) {
+    private String lerSimbolo(int numeroDoJogador, String sugestao, List<Jogador> jogadores) {
         while (true) {
             String dica = sugestao != null ? ", Enter para '" + sugestao + "'" : "";
             System.out.print("Jogador " + numeroDoJogador
@@ -132,12 +128,16 @@ public class InterfaceDeTerminal {
                 exibirErro("O simbolo deve ter exatamente 1 caractere.");
             } else if (Character.isWhitespace(texto.codePointAt(0))) {
                 exibirErro("O simbolo nao pode ser um espaco.");
-            } else if (usados.contains(texto)) {
+            } else if (simboloJaUsado(texto, jogadores)) {
                 exibirErro("Esse simbolo ja foi escolhido por outro jogador.");
             } else {
                 return texto;
             }
         }
+    }
+
+    private boolean simboloJaUsado(String simbolo, List<Jogador> jogadores) {
+        return jogadores.stream().anyMatch(j -> j.getSimbolo().equals(simbolo));
     }
 
     private Posicao lerPosicao(Jogador jogador, Tabuleiro tabuleiro, boolean porColuna) {
@@ -200,7 +200,7 @@ public class InterfaceDeTerminal {
 
     private String textoDaCasa(Tabuleiro tabuleiro, Posicao posicao, int numero,
                                int largura, boolean porColuna) {
-        Peca peca = pecaEm(tabuleiro, posicao);
+        Peca peca = tabuleiro.pecaTaShow(posicao);
         String formato = "%" + largura + "s";
         if (peca != null && peca.estaVirada()) {
             return "[" + String.format(formato, peca.getSimbolo()) + "]";
@@ -209,14 +209,6 @@ public class InterfaceDeTerminal {
             return " ".repeat(largura + 2);
         }
         return " " + String.format(formato, numero) + " ";
-    }
-
-    private Peca pecaEm(Tabuleiro tabuleiro, Posicao posicao) {
-        try {
-            return tabuleiro.obterPeca(posicao);
-        } catch (PosicaoInvalida e) {
-            return null; // nunca acontece: so desenhamos posicoes do proprio tabuleiro
-        }
     }
 
     private String lerLinha() {

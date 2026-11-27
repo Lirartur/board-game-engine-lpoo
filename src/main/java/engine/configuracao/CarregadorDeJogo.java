@@ -69,6 +69,7 @@ public class CarregadorDeJogo {
         exigir(configuracao.getRegras(), "regras");
         exigir(configuracao.getRegras().getMovimento(), "regras.movimento");
         exigir(configuracao.getRegras().getVitoria(), "regras.vitoria");
+        exigir(configuracao.getRegras().getVitoria().getTipo(), "regras.vitoria.tipo");
 
         if (configuracao.getJogadores().getQuantidade() < 2) {
             throw new ConfiguracaoInvalida("Quantidade de jogadores invalida: minimo 2.");

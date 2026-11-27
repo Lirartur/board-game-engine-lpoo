@@ -46,9 +46,6 @@ public class FabricaDeRegras {
 
     public CondicaoDeVitoria criarVitoria(ConfigVitoria config, int linhas, int colunas)
             throws ConfiguracaoInvalida {
-        if (config.getTipo() == null || config.getTipo().isBlank()) {
-            throw new ConfiguracaoInvalida("Campo obrigatorio ausente: regras.vitoria.tipo.");
-        }
         return buscar(vitorias, config.getTipo(), "Regra de vitoria")
                 .criar(config, linhas, colunas);
     }
