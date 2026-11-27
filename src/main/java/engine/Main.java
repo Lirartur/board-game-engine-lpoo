@@ -33,6 +33,8 @@ public class Main {
             terminal.executar(jogo);
         } catch (ConfiguracaoInvalida e) {
             terminal.exibirErroDeCarregamento(e.getMessage());
+        } catch (RuntimeException e) {
+            terminal.exibirErroDeCarregamento("erro inesperado: " + e);
         }
     }
 }
