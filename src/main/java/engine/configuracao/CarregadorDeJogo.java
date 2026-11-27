@@ -20,6 +20,9 @@ import java.util.List;
 
 public class CarregadorDeJogo {
 
+    private static final int MAXIMO_DE_LINHAS_OU_COLUNAS = 100;
+    private static final int MAXIMO_DE_JOGADORES = 20;
+
     private record Componentes(Tabuleiro tabuleiro, PreparacaoDoTabuleiro preparacao,
                                RegraDeMovimento movimento, CondicaoDeVitoria vitoria) {
     }
@@ -37,12 +40,12 @@ public class CarregadorDeJogo {
         try (Reader leitor = Files.newBufferedReader(arquivo)) {
             configuracao = gson.fromJson(leitor, ConfiguracaoDoJogo.class);
         } catch (IOException e) {
-            throw new ConfiguracaoInvalida("Nao foi possivel ler o arquivo '" + nomeDoArquivo + "'.");
+            throw new ConfiguracaoInvalida("nn foi possivel ler o arquivo '" + nomeDoArquivo + "'.");
         } catch (JsonParseException e) {
-            throw new ConfiguracaoInvalida("O arquivo '" + nomeDoArquivo + "' nao e um JSON valido.");
+            throw new ConfiguracaoInvalida("p arquivo '" + nomeDoArquivo + "' nao e um JSON valido.");
         }
         if (configuracao == null) {
-            throw new ConfiguracaoInvalida("O arquivo '" + nomeDoArquivo + "' esta vazio.");
+            throw new ConfiguracaoInvalida("o arquivo '" + nomeDoArquivo + "' esta vazio.");
         }
         validar(configuracao);
         return configuracao;
@@ -55,7 +58,7 @@ public class CarregadorDeJogo {
             return new Jogo(configuracao.getNome(), componentes.tabuleiro(), jogadores,
                     componentes.preparacao(), componentes.movimento(), componentes.vitoria());
         } catch (PosicaoInvalida | JogadaInvalida e) {
-            throw new ConfiguracaoInvalida("Falha ao preparar o tabuleiro: " + e.getMessage());
+            throw new ConfiguracaoInvalida("falha ao preparar o tabuleiro: " + e.getMessage());
         }
     }
 
@@ -72,10 +75,18 @@ public class CarregadorDeJogo {
         exigir(configuracao.getRegras().getVitoria().getTipo(), "regras.vitoria.tipo");
 
         if (configuracao.getJogadores().getQuantidade() < 2) {
-            throw new ConfiguracaoInvalida("Quantidade de jogadores invalida: minimo 2.");
+            throw new ConfiguracaoInvalida("quantidade de jogadores invalida: minimo 2.");
         }
-        // Cria os componentes uma vez so para validar tabuleiro e regras
-        // antes de perguntar os simbolos aos jogadores.
+        if (configuracao.getJogadores().getQuantidade() > MAXIMO_DE_JOGADORES) {
+            throw new ConfiguracaoInvalida("quantidade de jogadores invalida: maximo "
+                    + MAXIMO_DE_JOGADORES + ".");
+        }
+        if (configuracao.getTabuleiro().getLinhas() > MAXIMO_DE_LINHAS_OU_COLUNAS
+                || configuracao.getTabuleiro().getColunas() > MAXIMO_DE_LINHAS_OU_COLUNAS) {
+            throw new ConfiguracaoInvalida("tabuleiro invalido: linhas e colunas devem ser no maximo "
+                    + MAXIMO_DE_LINHAS_OU_COLUNAS + ".");
+        }
+        // cria componentes uma vez so para validar tabuleiro e regras antes de pedir simbolos aos bros
         criarComponentes(configuracao);
     }
 
@@ -94,7 +105,7 @@ public class CarregadorDeJogo {
     private void exigir(Object valor, String campo) throws ConfiguracaoInvalida {
         boolean ausente = valor == null || (valor instanceof String texto && texto.isBlank());
         if (ausente) {
-            throw new ConfiguracaoInvalida("Campo obrigatorio ausente: " + campo + ".");
+            throw new ConfiguracaoInvalida("campo obrigatorio ausente: " + campo + ".");
         }
     }
 }
