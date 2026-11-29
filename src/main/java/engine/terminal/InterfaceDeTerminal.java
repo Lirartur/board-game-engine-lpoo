@@ -83,6 +83,7 @@ public class InterfaceDeTerminal {
         System.out.println("Jogo: " + jogo.getNome());
         while (!jogo.terminou()) {
             desenharTabuleiro(jogo.getTabuleiro(), porColuna);
+            exibirPlacar(jogo.getJogadores());
             Jogador jogador = jogo.getJogadorDaVez();
             Posicao posicao = lerPosicao(jogador, jogo.getTabuleiro(), porColuna);
             try {
@@ -92,7 +93,19 @@ public class InterfaceDeTerminal {
             }
         }
         desenharTabuleiro(jogo.getTabuleiro(), porColuna);
+        exibirPlacar(jogo.getJogadores());
         exibirResultado(jogo.getResultado());
+    }
+
+    private void exibirPlacar(List<Jogador> jogadores) {
+        if (jogadores.stream().noneMatch(j -> j.getPontuacao() > 0)) {
+            return; // jogos sem pontuacao nao mostram placar
+        }
+        StringBuilder placar = new StringBuilder("Placar:");
+        for (Jogador jogador : jogadores) {
+            placar.append("  ").append(jogador).append(" = ").append(jogador.getPontuacao());
+        }
+        System.out.println(placar);
     }
 
     public void exibirErro(String mensagem) {
