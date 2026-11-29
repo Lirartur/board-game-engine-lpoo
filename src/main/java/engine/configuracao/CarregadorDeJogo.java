@@ -97,7 +97,7 @@ public class CarregadorDeJogo {
         ConfiguracaoDoJogo.ConfigRegras regras = configuracao.getRegras();
         return new Componentes(
                 new Tabuleiro(linhas, colunas),
-                fabrica.criarPreparacao(regras.getPreparacao()),
+                fabrica.criarPreparacao(regras.getPreparacao(), linhas, colunas),
                 fabrica.criarMovimento(regras.getMovimento()),
                 fabrica.criarVitoria(regras.getVitoria(), linhas, colunas));
     }
