@@ -1,0 +1,10 @@
+{
+  "nome": "Jogo da Memoria",
+  "tabuleiro": { "linhas": 4, "colunas": 4 },
+  "jogadores": { "quantidade": 2, "simbolosSugeridos": ["A", "B"] },
+  "regras": {
+    "preparacao": "PARES_EMBARALHADOS",
+    "movimento": "VIRAR_CARTA",
+    "vitoria": { "tipo": "MAIS_PARES" }
+  }
+}
