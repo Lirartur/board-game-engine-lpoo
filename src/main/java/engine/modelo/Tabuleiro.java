@@ -37,9 +37,11 @@ public class Tabuleiro {
                 && posicao.coluna() >= 0 && posicao.coluna() < colunas;
     }
 
-    /** devolve a peca da posicao ou null se a casa */
 
     public Peca pecaTaShow(Posicao posicao) {
+        return estaDentro(posicao) ? grade[posicao.linha()][posicao.coluna()] : null;
+    }
+    public Peca pecaEmOuNulo(Posicao posicao) {
         return estaDentro(posicao) ? grade[posicao.linha()][posicao.coluna()] : null;
     }
 
