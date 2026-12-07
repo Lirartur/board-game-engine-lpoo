@@ -13,7 +13,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Ponto de entrada da interface grafica. */
 public final class MainGrafico {
 
     private MainGrafico() { }
@@ -32,7 +31,11 @@ public final class MainGrafico {
                     configuracao.getJogadores().getSimbolosSugeridos());
             if (jogadores == null) return;
             Jogo jogo = carregador.montar(configuracao, jogadores);
-            new TelaJogo(jogo, () -> iniciar(args)).setVisible(true);
+            if (configuracao.getNome().toLowerCase().contains("mem")) {
+                new TelaJogo(jogo, () -> iniciar(args)).setVisible(true);
+            } else {
+                new TelaTabuleiro(jogo, () -> iniciar(args)).setVisible(true);
+            }
         } catch (Exception erro) {
             JOptionPane.showMessageDialog(null, erro.getMessage(), "Erro ao iniciar o jogo",
                     JOptionPane.ERROR_MESSAGE);
@@ -64,4 +67,3 @@ public final class MainGrafico {
         return jogadores;
     }
 }
-
