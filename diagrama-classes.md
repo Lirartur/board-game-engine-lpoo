@@ -1,35 +1,3 @@
-# Diagrama de classes — Jogo da Memória
-
-O diagrama mostra as classes que participam da partida de memória: inicialização e tela gráfica, carregamento do JSON, modelo do jogo e regras concretas usadas por `jogos/JogoDaMemoria.json`.
-
-```mermaid
-classDiagram
-    direction LR
-
-    class MainGrafico {
-      +main(args)
-      -iniciar(args)
-      -criarJogadores(quantidade, simbolos)
-    }
-    class TelaJogo {
-      -Jogo jogo
-      -virar(linha, coluna)
-      -atualizarTela()
-      -exibirResultado()
-    }
-    class CarregadorDeJogo {
-      +ler(arquivo) ConfiguracaoDoJogo
-      +montar(configuracao, jogadores) Jogo
-    }
-    class ConfiguracaoDoJogo {
-      -String nome
-      -ConfigTabuleiro tabuleiro
-      -ConfigJogadores jogadores
-      -ConfigRegras regras
-    }
-    class FabricaDeRegras {
-      +criarPreparacao(nome, linhas, colunas)
-      +criarMovimento(nome)
       +criarVitoria(config, linhas, colunas)
     }
 
