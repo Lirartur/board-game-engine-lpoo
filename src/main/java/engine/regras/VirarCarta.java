@@ -1,4 +1,3 @@
-// ia colocar "SoltaCartaTigrinho", mas achei mlr nn
 package engine.regras;
 
 import engine.excecoes.Excecoes.JogadaInvalida;
