@@ -86,7 +86,6 @@ public class CarregadorDeJogo {
             throw new ConfiguracaoInvalida("tabuleiro invalido: linhas e colunas devem ser no maximo "
                     + MAXIMO_DE_LINHAS_OU_COLUNAS + ".");
         }
-        // cria componentes uma vez so para validar tabuleiro e regras antes de pedir simbolos aos jogadores
         criarComponentes(configuracao);
     }
 
